@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Institucional UNSA 2025 - Completo</title>
+    <style>
+        :root {
+            --guinda: #8b0000;
+            --azul: #003366;
+            --dorado: #c5a059;
+            --gris-fondo: #f4f4f4;
+            --blanco: #ffffff;
+            --negro: #1a1a1a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--blanco); color: #333; line-height: 1.6; }
+
+        /* --- NAVEGACIÓN --- */
+        header {
+            background: var(--guinda);
+            padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.3);
+        }
+        .logo-area { color: white; display: flex; align-items: center; gap: 10px; }
+        .logo-area .escudo { font-size: 1.8rem; }
+        .logo-area h1 { font-size: 1.2rem; letter-spacing: 1px; }
+        
+        nav { display: flex; gap: 15px; }
+        nav a { 
+            color: white; text-decoration: none; font-size: 0.85rem; font-weight: 500; 
+            padding: 8px 12px; border-radius: 5px; transition: 0.3s;
+        }
+        nav a:hover { background: rgba(255,255,255,0.1); color: var(--dorado); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 70vh;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://www.unsa.edu.pe/wp-content/uploads/2020/09/WhatsApp-Image-2020-09-19-at-12.23.36-PM.jpeg') center/cover no-repeat;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            color: white; text-align: center; padding: 0 20px; margin-top: 60px;
+        }
+        .hero h2 { font-size: 3rem; margin-bottom: 15px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        .hero p { font-size: 1.2rem; max-width: 800px; color: var(--dorado); font-weight: 300; }
+
+        /* --- SECCIONES GENÉRICAS --- */
+        section { padding: 80px 10%; }
+        .section-title { 
+            text-align: center; color: var(--guinda); margin-bottom: 50px; font-size: 2.2rem; 
+            position: relative; text-transform: uppercase; letter-spacing: 2px;
+        }
+        .section-title::after { 
+            content: ''; width: 80px; height: 4px; background: var(--dorado); 
+            position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); 
+        }
+
+        /* --- IDENTIDAD (MISIÓN/VISIÓN/RAZÓN SOCIAL) --- */
+        .identidad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card-identidad { 
+            padding: 40px; border-radius: 15px; background: var(--gris-fondo); 
+            border-top: 8px solid var(--guinda); box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card-identidad:hover { transform: translateY(-10px); }
+        .card-identidad h3 { color: var(--azul); margin-bottom: 20px; font-size: 1.5rem; }
+
+        /* --- OBJETIVOS ESTRATÉGICOS --- */
+        .objetivos-lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 30px; }
+        .obj-item { background: white; padding: 20px; border-left: 5px solid var(--dorado); box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .obj-item b { color: var(--guinda); display: block; margin-bottom: 5px; }
+
+        /* --- AUTORIDADES --- */
+        .autoridades-bg { background: #fff; }
+        .auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-bottom: 40px; }
+        .auth-card { 
+            background: white; border-radius: 12px; overflow: hidden; text-align: center; 
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); border: 1px solid #eee; transition: 0.3s;
+        }
+        .auth-card:hover { border-color: var(--dorado); }
+        .auth-img { height: 280px; background: #f0f0f0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .auth-img img { width: 100%; height: 100%; object-fit: cover; }
+        .auth-info { padding: 25px; }
+        .auth-info h4 { color: var(--azul); font-size: 1.1rem; margin-bottom: 8px; }
+        .auth-info p { color: var(--guinda); font-weight: bold; font-size: 0.85rem; text-transform: uppercase; }
+
+        /* --- NOTICIAS --- */
+        .noticias-bg { background: var(--gris-fondo); }
+        .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px; }
+        .news-card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .news-header { height: 200px; background: var(--azul); color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+        .news-content { padding: 25px; }
+        .news-date { color: #999; font-size: 0.8rem; font-weight: bold; display: block; margin-bottom: 10px; }
+        .news-content h4 { color: var(--guinda); margin-bottom: 12px; line-height: 1.4; }
+        .news-content p { font-size: 0.9rem; color: #666; margin-bottom: 15px; }
+
+        /* --- CARRERAS --- */
+        .carreras-sec { background: var(--azul); color: white; text-align: center; }
+        .area-btns { margin: 40px 0; }
+        .btn-area { 
+            padding: 14px 30px; margin: 8px; border: 2px solid white; background: transparent; 
+            color: white; cursor: pointer; border-radius: 30px; font-weight: bold; 
+            transition: 0.3s; text-transform: uppercase;
+        }
+        .btn-area:hover, .btn-area.active { background: var(--dorado); border-color: var(--dorado); color: var(--azul); }
+        
+        #lista-carreras { 
+            display: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 20px; margin-top: 40px; animation: fadeIn 0.5s;
+        }
+        .carrera-btn { 
+            background: white; color: var(--azul); padding: 20px; border-radius: 10px; 
+            cursor: pointer; border: none; font-weight: 700; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .carrera-btn:hover { background: var(--dorado); transform: scale(1.05); }
+
+        /* --- MODAL --- */
+        .modal { 
+            display: none; position: fixed; z-index: 5000; left: 0; top: 0; 
+            width: 100%; height: 100%; background: rgba(0,0,0,0.85); 
+            justify-content: center; align-items: center; backdrop-filter: blur(5px);
+        }
+        .modal-content { 
+            background: white; padding: 50px; border-radius: 20px; width: 90%; 
+            max-width: 700px; position: relative; animation: slideUp 0.4s; 
+        }
+        .close-modal { position: absolute; top: 20px; right: 25px; font-size: 35px; cursor: pointer; color: var(--guinda); }
+        .modal-content h2 { color: var(--guinda); border-bottom: 3px solid var(--dorado); padding-bottom: 15px; margin-bottom: 25px; }
+        .modal-body h4 { color: var(--azul); text-transform: uppercase; margin: 15px 0 5px; font-size: 0.95rem; }
+
+        /* --- CHATBOT --- */
+        #chat-widget { position: fixed; bottom: 30px; right: 30px; z-index: 9999; }
+        #chat-btn { 
+            width: 65px; height: 65px; border-radius: 50%; background: var(--guinda); 
+            border: 4px solid var(--dorado); color: white; font-size: 28px; cursor: pointer; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+        #chat-btn:hover { transform: rotate(15deg) scale(1.1); }
+        
+        #chat-window { 
+            display: none; width: 350px; height: 450px; background: white; 
+            position: absolute; bottom: 85px; right: 0; border-radius: 20px; 
+            flex-direction: column; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.3); border: 1px solid #ddd;
+        }
+        .chat-header { background: var(--guinda); color: white; padding: 20px; font-weight: bold; display: flex; align-items: center; gap: 10px; }
+        #chat-msgs { flex: 1; padding: 20px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 12px; }
+        .chat-input-area { display: flex; padding: 15px; background: white; border-top: 1px solid #eee; }
+        .chat-input-area input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 8px; outline: none; }
+        
+        .m-bot { background: #e9ecef; padding: 10px 15px; border-radius: 15px 15px 15px 0; align-self: flex-start; max-width: 85%; font-size: 0.9rem; }
+        .m-user { background: var(--guinda); color: white; padding: 10px 15px; border-radius: 15px 15px 0 15px; align-self: flex-end; max-width: 85%; font-size: 0.9rem; }
+
+        /* --- FOOTER --- */
+        footer { background: var(--negro); color: white; padding: 80px 10% 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; }
+        .foot-col h4 { color: var(--dorado); margin-bottom: 25px; font-size: 1.3rem; }
+        .foot-col p { font-size: 0.9rem; color: #bbb; margin-bottom: 12px; }
+        .bottom-bar { grid-column: 1 / -1; text-align: center; border-top: 1px solid #333; padding-top: 30px; margin-top: 20px; font-size: 0.8rem; color: #666; }
+
+        /* --- ANIMACIONES --- */
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <span class="escudo">🏛️</span>
+            <h1>UNSA | PORTAL 2025</h1>
+        </div>
+        <nav>
+            <a href="#inicio">INICIO</a>
+            <a href="#identidad">NOSOTROS</a>
+            <a href="#objetivos">OBJETIVOS</a>
+            <a href="#autoridades">AUTORIDADES</a>
+            <a href="#noticias">NOTICIAS</a>
+            <a href="#carreras">CARRERAS</a>
+            <a href="#contacto">CONTACTO</a>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h2>UNIVERSIDAD NACIONAL DE SAN AGUSTÍN</h2>
+        <p>Liderando la educación superior en el sur del Perú con investigación, ética y compromiso social desde hace casi dos siglos.</p>
+    </section>
+
+    <section id="identidad">
+        <h2 class="section-title">Nuestra Identidad</h2>
+        <div class="identidad-grid">
+            <div class="card-identidad">
+                <h3>Nuestra Misión</h3>
+                <p>Formar profesionales íntegros, con pensamiento crítico y capacidad investigativa, comprometidos con el desarrollo sostenible de la región Arequipa y el país, mediante una educación de calidad internacional.</p>
+            </div>
+            <div class="card-identidad">
+                <h3>Nuestra Visión</h3>
+                <p>Ser una comunidad académica referente a nivel mundial, líder en la producción de conocimiento científico y tecnológico, reconocida por su impacto social y excelencia en la formación humanista.</p>
+            </div>
+            <div class="card-identidad">
+                <h3>Razón Social</h3>
+                <p><b>Institución:</b> Universidad Nacional de San Agustín de Arequipa</p>
+                <p><b>RUC:</b> 20144208921</p>
+                <p><b>Tipo:</b> Universidad Pública</p>
+                <p><b>Estado:</b> Activo (Licenciada por SUNEDU)</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="objetivos" style="background-color: #f9f9f9;">
+        <h2 class="section-title">Objetivos Institucionales</h2>
+        <div class="objetivos-lista">
+            <div class="obj-item">
+                <b>I. Calidad Académica</b>
+                Fortalecer las competencias profesionales de los estudiantes con un currículo actualizado y acreditado.
+            </div>
+            <div class="obj-item">
+                <b>II. Investigación</b>
+                Fomentar la producción científica de alto impacto que responda a las necesidades de la sociedad.
+            </div>
+            <div class="obj-item">
+                <b>III. Responsabilidad Social</b>
+                Consolidar la presencia de la UNSA en la comunidad mediante proyectos de extensión y sostenibilidad.
+            </div>
+            <div class="obj-item">
+                <b>IV. Gestión Eficiente</b>
+                Modernizar la infraestructura y los procesos administrativos para un mejor servicio a la comunidad agustina.
+            </div>
+        </div>
+    </section>
+
+    <section id="autoridades" class="autoridades-bg">
+        <h2 class="section-title">Alta Dirección</h2>
+        <div class="auth-grid">
+            <div class="auth-card">
+                <div class="auth-img">
+                    <img src="https://www.unsa.edu.pe/wp-content/uploads/2023/04/Rector-de-la-UNSA-incentiva-a-la-poblacin-a-cuidar-su-salud-1-1-878x426.jpg" alt="Rector">
+                </div>
+                <div class="auth-info">
+                    <h4>Dr. Hugo Rojas Flores</h4>
+                    <p>Rector</p>
+                </div>
+            </div>
+            <div class="auth-card">
+                <div class="auth-img">
+                    <img src="https://www.unsa.edu.pe/wp-content/uploads/2021/09/vr-academico-260x260.jpg" alt="Vicerrector Académico">
+                </div>
+                <div class="auth-info">
+                    <h4>Dr. Luis Cuadros Paz</h4>
+                    <p>Vicerrector Académico</p>
+                </div>
+            </div>
+            <div class="auth-card">
+                <div class="auth-img">
+                    <img src="https://www.unsa.edu.pe/wp-content/uploads/2021/09/vr-investigacion-260x260.jpg" alt="Vicerrector Investigación">
+                </div>
+                <div class="auth-info">
+                    <h4>Dr. Henry Polanco Cornejo</h4>
+                    <p>Vicerrector de Investigación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="noticias" class="noticias-bg">
+    <h2 class="section-title">Actualidad Agustina</h2>
+    <div class="news-grid">
+        <div class="news-card">
+            <div class="news-header" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQjSK1n6z_PndNV_MCIDiyB-YHpO0uelSK8w&s') center/cover;">
+                INVESTIGACIÓN 2025
+            </div>
+            <div class="news-content">
+                <span class="news-date">28 DE DICIEMBRE, 2024</span>
+                <h4>UNSA lidera ranking de patentes en el sur</h4>
+                <p>Gracias al impulso del Vicerrectorado de Investigación, la universidad ha logrado registrar 15 nuevas patentes este trimestre.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-header" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.unsa.edu.pe/wp-content/uploads/2023/11/UNSA-FINANCIA-2-878x426.png') center/cover;">
+                MOVILIDAD ACADÉMICA
+            </div>
+            <div class="news-content">
+                <span class="news-date">22 DE DICIEMBRE, 2024</span>
+                <h4>50 estudiantes viajan a Europa en 2025</h4>
+                <p>Se activaron los convenios con universidades de España, Francia y Alemania para intercambio estudiantil.</p>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-header" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://www.unsa.edu.pe/wp-content/uploads/2018/12/INAUGURACION-DE-LABORATORIO-54-878x426.jpg') center/cover;">
+                INFRAESTRUCTURA
+            </div>
+            <div class="news-content">
+                <span class="news-date">15 DE DICIEMBRE, 2024</span>
+                <h4>Inauguración de laboratorios de Biomédicas</h4>
+                <p>Nuevos equipos de alta tecnología para el área de medicina y nutrición fueron entregados esta semana.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <section class="carreras-sec" id="carreras">
+        <h2 class="section-title" style="color:white">Oferta Académica</h2>
+        <p>Seleccione un área para descubrir nuestras facultades y escuelas profesionales:</p>
+        
+        <div class="area-btns">
+            <button class="btn-area" onclick="filtrarCarreras('bio', this)">Ciencias Biomédicas</button>
+            <button class="btn-area" onclick="filtrarCarreras('ing', this)">Ingenierías</button>
+            <button class="btn-area" onclick="filtrarCarreras('soc', this)">Ciencias Sociales</button>
+        </div>
+
+        <div id="lista-carreras"></div>
+    </section>
+
+    <div id="modalCarrera" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="cerrarModal()">&times;</span>
+            <h2 id="modal-titulo">Carrera</h2>
+            <div class="modal-body">
+                <h4>🎯 Perfil del Ingresante</h4>
+                <p id="modal-ingreso"></p>
+                <br>
+                <h4>🎓 Perfil del Egresado</h4>
+                <p id="modal-egreso"></p>
+            </div>
+            <br>
+            <button onclick="cerrarModal()" style="padding: 12px 25px; background: var(--guinda); color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">Cerrar Ventana</button>
+        </div>
+    </div>
+
+    <footer id="contacto">
+        <div class="foot-col">
+            <h4>Sede Central</h4>
+            <p>📍 Calle Santa Catalina 117, Arequipa - Perú</p>
+            <p>📞 Central: (054) 391911</p>
+            <p>📧 rectorado@unsa.edu.pe</p>
+        </div>
+        <div class="foot-col">
+            <h4>Admisión</h4>
+            <p>📍 Calle San Agustín 108</p>
+            <p>🌐 admision.unsa.edu.pe</p>
+            <p>🕒 Atención: 8:00 AM - 3:45 PM</p>
+        </div>
+        <div class="foot-col">
+            <h4>Síguenos</h4>
+            <p>🔵 Facebook: /UnsaOficial</p>
+            <p>📸 Instagram: @unsa_aqp</p>
+            <p>🎥 YouTube: UNSA TV</p>
+        </div>
+        <div class="bottom-bar">
+            &copy; 2025 Universidad Nacional de San Agustín de Arequipa. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <div id="chat-widget">
+        <div id="chat-window">
+            <div class="chat-header">
+                <span>🎓</span> Asistente Agustino v2.0
+            </div>
+            <div id="chat-msgs">
+                <div class="m-bot">¡Hola! Soy tu asistente de la UNSA. Pregúntame sobre el rector, las carreras, la misión o las últimas noticias.</div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Escribe aquí...">
+                <button onclick="enviarChat()" style="background:var(--guinda); color:white; border:none; padding:8px 15px; border-radius:8px; margin-left:5px; cursor:pointer;">Ir</button>
+            </div>
+        </div>
+        <button id="chat-btn" onclick="toggleChat()">💬</button>
+    </div>
+
+    <script>
+        const infoCarreras = {
+            bio: [
+                { nombre: "Medicina", ingreso: "Vocación de servicio, aptitud para ciencias biológicas y ética moral.", egreso: "Médico cirujano capaz de diagnosticar y tratar con calidad humana." },
+                { nombre: "Enfermería", ingreso: "Vocación de cuidado y equilibrio emocional.", egreso: "Líder en gestión de salud y cuidado integral." },
+                { nombre: "Biología", ingreso: "Curiosidad científica y respeto por la biodiversidad.", egreso: "Investigador biotecnológico y gestor ambiental." },
+                { nombre: "Nutrición", ingreso: "Interés en bioquímica y salud alimentaria.", egreso: "Especialista en nutrición clínica y salud pública." },
+                { nombre: "Agronomía", ingreso: "Aptitud para el campo y ciencias naturales.", egreso: "Ingeniero en optimización de producción agrícola." }
+            ],
+            ing: [
+                { nombre: "Ingeniería de Sistemas", ingreso: "Lógica matemática y pasión por la tecnología.", egreso: "Arquitecto de software y experto en ciberseguridad." },
+                { nombre: "Ingeniería Civil", ingreso: "Visión espacial y razonamiento físico.", egreso: "Constructor de infraestructura segura y sostenible." },
+                { nombre: "Ingeniería Industrial", ingreso: "Liderazgo y visión de procesos.", egreso: "Estratega en operaciones y productividad." },
+                { nombre: "Arquitectura", ingreso: "Creatividad y sensibilidad estética.", egreso: "Proyectista urbano con enfoque en sostenibilidad." },
+                { nombre: "Ingeniería Minas", ingreso: "Resistencia física y aptitud técnica.", egreso: "Gestor de explotación minera responsable." }
+            ],
+            soc: [
+                { nombre: "Derecho", ingreso: "Análisis crítico y compromiso con la justicia.", egreso: "Abogado ético y defensor de los derechos sociales." },
+                { nombre: "Psicología", ingreso: "Empatía y capacidad de escucha.", egreso: "Profesional de salud mental y terapeuta." },
+                { nombre: "Administración", ingreso: "Visión empresarial y liderazgo.", egreso: "Gestor de organizaciones nacionales e internacionales." },
+                { nombre: "Comunicaciones", ingreso: "Creatividad y habilidades lingüísticas.", egreso: "Estratega en medios y productor audiovisual." },
+                { nombre: "Economía", ingreso: "Análisis de mercados y problemas sociales.", egreso: "Analista financiero y gestor de políticas públicas." }
+            ]
+        };
+
+        function filtrarCarreras(area, btn) {
+            const lista = document.getElementById('lista-carreras');
+            lista.style.display = 'grid';
+            lista.innerHTML = "";
+            document.querySelectorAll('.btn-area').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            infoCarreras[area].forEach(c => {
+                const button = document.createElement('button');
+                button.className = 'carrera-btn';
+                button.innerText = "🎓 " + c.nombre;
+                button.onclick = () => {
+                    document.getElementById('modal-titulo').innerText = c.nombre;
+                    document.getElementById('modal-ingreso').innerText = c.ingreso;
+                    document.getElementById('modal-egreso').innerText = c.egreso;
+                    document.getElementById('modalCarrera').style.display = 'flex';
+                };
+                lista.appendChild(button);
+            });
+        }
+
+        function cerrarModal() { document.getElementById('modalCarrera').style.display = 'none'; }
+        
+        function toggleChat() { 
+            const w = document.getElementById('chat-window'); 
+            w.style.display = (w.style.display === 'flex') ? 'none' : 'flex'; 
+        }
+
+        function enviarChat() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim().toLowerCase();
+            if(!text) return;
+
+            const msgs = document.getElementById('chat-msgs');
+            msgs.innerHTML += `<div class="m-user">${input.value}</div>`;
+            input.value = "";
+
+            setTimeout(() => {
+                let r = "No estoy seguro de eso, pero puedes encontrar más información en la web oficial www.unsa.edu.pe";
+                
+                if(text.includes("rector")) r = "El rector de la UNSA es el Dr. Hugo Rojas Flores.";
+                else if(text.includes("vicerrector")) r = "Tenemos dos vicerrectores: El Dr. Luis Cuadros (Académico) y el Dr. Henry Polanco (Investigación).";
+                else if(text.includes("carrera")) r = "Contamos con carreras en Biomédicas, Ingenierías y Sociales. Revisa la sección 'CARRERAS' en la parte azul de la web.";
+                else if(text.includes("mision") || text.includes("misión")) r = "Nuestra misión es formar profesionales íntegros y competentes para el desarrollo del país.";
+                else if(text.includes("razon social") || text.includes("razón social")) r = "Nuestra Razón Social es Universidad Nacional de San Agustín de Arequipa, RUC 20144208921.";
+                else if(text.includes("objetivos")) r = "Nuestros objetivos son: Calidad Académica, Investigación de impacto y Responsabilidad Social.";
+                else if(text.includes("noticia")) r = "Recientemente inauguramos nuevos laboratorios y tenemos 50 estudiantes viajando a Europa.";
+                else if(text.includes("hola")) r = "¡Hola! Soy el asistente virtual agustino. ¿Cómo puedo ayudarte hoy?";
+                
+                msgs.innerHTML += `<div class="m-bot">${r}</div>`;
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
